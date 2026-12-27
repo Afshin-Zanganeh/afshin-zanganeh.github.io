@@ -2,26 +2,27 @@
 
 **[afshin-zanganeh.github.io](https://afshin-zanganeh.github.io/)**
 
-Scroll to drive a tram across Dresden's Augustus Bridge. The ride starts at sunset, passes through the night and arrives in the morning. Every stop is a job, and every stop looks out on a real landmark, in the order you would see them from the river.
+[![A yellow tram on the Augustus Bridge in Dresden, with the Frauenkirche behind it](preview.jpg)](https://afshin-zanganeh.github.io/)
 
-[![A yellow tram crosses the Augustus Bridge in front of Dresden's old town at sunset](preview.jpg)](https://afshin-zanganeh.github.io/)
+My work as a frontend and full-stack engineer, introduced by a tram ride through a 3D model of Dresden.
 
 ## How it works
 
-- **No images and no libraries.** The city is painted with the Canvas API when the page loads.
-- **`js/paint.js`** is the drawing kit: walls, windows, domes, roofs, trees and lamps.
-- **`js/dresden.js`** uses it to build the Frauenkirche, the Semperoper, the Zwinger, the bridge and the tram.
-- **`js/scene.js`** puts them together in depth layers, with changing daylight, lit windows and a river that mirrors the picture above it.
-- **`js/main.js`** connects scrolling to the tram and runs the network demo.
+- **`js/city.js`** builds the old town in code with three.js: the Frauenkirche, the cathedral, the Semperoper, the Zwinger, the Yenidze, two bridges and a few hundred town houses. No 3D files are loaded.
+- **`js/world.js`** adds the trams, the river, the time of day and the camera that follows the page.
+- **`js/visuals.js`** runs the small illustrations next to each project. They only run while they are on screen.
+- **`js/main.js`** connects everything to scrolling.
 
 ## Accessibility
 
-All content is plain HTML and works without JavaScript. The stops can be reached with the keyboard or the arrow keys, the animation can be paused, and visitors who prefer reduced motion get a still scene.
+The content is plain HTML and works without JavaScript or WebGL. All motion can be paused, and visitors who prefer reduced motion get a still scene.
 
-## Run it locally
+## Develop
 
 ```bash
+npm install
+npm run build
 python3 -m http.server 8000
 ```
 
-The Barlow typeface is used under the [SIL Open Font License](fonts/OFL.txt).
+The Schibsted Grotesk typeface is used under the [SIL Open Font License](fonts/OFL.txt). Logos come from [Simple Icons](https://simpleicons.org/).
