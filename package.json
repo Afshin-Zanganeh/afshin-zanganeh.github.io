@@ -1,6 +1,5 @@
 {
   "private": true,
   "type": "module",
-  "scripts": { "build": "esbuild js/main.js --bundle --minify --format=esm --target=es2022 --outfile=app.js --legal-comments=none" },
-  "devDependencies": { "esbuild": "^0.25.0", "three": "0.188.0" }
+  "scripts": { "build": "node art/build.mjs" }
 }

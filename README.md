@@ -2,27 +2,27 @@
 
 **[afshin-zanganeh.github.io](https://afshin-zanganeh.github.io/)**
 
-[![A yellow tram on the Augustus Bridge in Dresden, with the Frauenkirche behind it](preview.jpg)](https://afshin-zanganeh.github.io/)
+[![Dresden's old town drawn in porcelain blue, with a yellow tram on the bridge](preview.jpg)](https://afshin-zanganeh.github.io/)
 
-My work as a frontend and full-stack engineer, introduced by a tram ride through a 3D model of Dresden.
+My work as a frontend and full-stack engineer, illustrated with Dresden. The city is drawn like an architect's elevation, in the blue of Meissen porcelain.
 
 ## How it works
 
-- **`js/city.js`** builds the old town in code with three.js: the Frauenkirche, the cathedral, the Semperoper, the Zwinger, the Yenidze, two bridges and a few hundred town houses. No 3D files are loaded.
-- **`js/world.js`** adds the trams, the river, the time of day and the camera that follows the page.
-- **`js/visuals.js`** runs the small illustrations next to each project. They only run while they are on screen.
-- **`js/main.js`** connects everything to scrolling.
+- **`art/draw.mjs`** is a small drawing kit: walls, windows, columns, domes, balustrades.
+- **`art/city.mjs`** uses it to draw the landmarks, from the Frauenkirche to the Blue Wonder bridge.
+- **`art/scenes.mjs`** puts them into the scenes next to each project.
+- **`art/build.mjs`** writes everything into one HTML page as SVG. There are no libraries and no 3D.
+- **`js/main.js`** runs the interactive parts, only while they are on screen.
 
-## Accessibility
-
-The content is plain HTML and works without JavaScript or WebGL. All motion can be paused, and visitors who prefer reduced motion get a still scene.
-
-## Develop
+Edit `art/page.html` and `art/page.css`, then rebuild. `index.html` and `style.css` are generated.
 
 ```bash
-npm install
 npm run build
 python3 -m http.server 8000
 ```
+
+## Accessibility
+
+The content is plain HTML and readable without JavaScript. All motion can be paused, and it starts paused for visitors who prefer reduced motion. There is a night view.
 
 The Schibsted Grotesk typeface is used under the [SIL Open Font License](fonts/OFL.txt). Logos come from [Simple Icons](https://simpleicons.org/).

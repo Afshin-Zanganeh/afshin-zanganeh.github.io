@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afshin Zanganeh, frontend and full-stack engineer in Dresden</title>
+<meta name="description" content="Afshin Zanganeh builds products used by millions: a chat platform, a design system, maps and research software. Frontend and full-stack engineer in Dresden.">
+<meta name="theme-color" content="#eaf0fe">
+<link rel="canonical" href="https://afshin-zanganeh.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://afshin-zanganeh.github.io/">
+<meta property="og:title" content="Afshin Zanganeh, frontend and full-stack engineer">
+<meta property="og:description" content="I build and own products used by millions of people.">
+<meta property="og:image" content="https://afshin-zanganeh.github.io/preview.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dresden's old town drawn in porcelain blue, with a yellow tram on the bridge.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");try{if(localStorage.theme==="dark")document.documentElement.classList.add("dark")}catch{}</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{{defs}}{{symbols}}</defs></svg>
+<a class="skip" href="#work">Skip to my work</a>
+<header class="top"><div class="in">
+  <a class="brand" href="#top">Afshin Zanganeh</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <div class="tools"><button type="button" id="night" aria-pressed="false" aria-label="Night view" title="Night view"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon-i" d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/><g class="sun-i"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g></svg></button><button type="button" id="motion" aria-pressed="false" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM14 5h4v14h-4z"/><path class="pl" d="M7 4.500 20 12 7 19.500z"/></svg></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="in say">
+    <h1>Afshin Zanganeh</h1>
+    <p class="lead">Frontend and full-stack engineer. I build products that millions of people use, and I own them from design document to on-call.</p>
+    <p class="actions"><a class="btn primary" href="#work">See my work</a><a class="btn" href="https://www.linkedin.com/in/afshin-zanganeh">LinkedIn</a><a class="btn" href="https://github.com/Afshin-Zanganeh">GitHub</a></p>
+  </div>
+  <div class="pano">{{city}}<div class="run boat">{{steamerSvg}}</div><div class="run tram">{{tramSvg}}</div>{{bridgeSvg}}</div>
+</section>
+
+<section class="line in" aria-labelledby="h-line">
+  <h2 id="h-line">Five years, five stops</h2>
+  <ol id="line"><li><a href="#ostadkar"><span class="yr">2021</span><b>Ostadkar</b><span>Home services</span></a></li><li><a href="#balad"><span class="yr">2022</span><b>Balad</b><span>Maps, 10M+ users a month</span></a></li><li class="big"><a href="#divar"><span class="yr">2022 – 2025</span><b>Divar</b><span>Marketplace, 50M+ users</span></a></li><li><a href="#nfdi"><span class="yr">2025 – 2026</span><b>NFDI4Earth</b><span>Research platform, 910k datasets</span></a></li><li><a href="#now"><span class="yr">Since 2026</span><b>YETI Fellowship</b><span>IT Team Lead</span></a></li></ol>
+</section>
+
+<div id="work">
+<section class="case in" id="divar" aria-labelledby="h-divar">
+  <header><div><h2 id="h-divar">Divar</h2><p class="role">Frontend Engineer, Nov 2022 – Aug 2025</p></div><p class="fig"><b>50M+</b> users of the marketplace</p></header>
+  <p class="intro">A large online marketplace with millions of visits every day. I owned two of its core systems: the chat platform and the design system.</p>
+
+  <article class="panel chat" id="chat" aria-labelledby="h-chat">
+    <div class="ptext"><h3 id="h-chat">Chat platform, sole owner</h3><p>Every change to chat went through me: roadmap, design documents, features, monitoring and on-call.</p></div>
+    <div class="scene">
+      {{wonder}}<div class="ferry" id="ferry">{{tramSvg}}</div>{{wonderTop}}<div class="ferry" id="tag"><span id="load"></span></div>
+      <div class="ph a"><div class="ph-h"><i></i><b>Buyer</b><small id="net">Online</small></div><div class="ms" id="ma"></div></div>
+      <div class="ph b"><div class="ph-h"><i></i><b>Seller</b><small>Online</small></div><div class="ms" id="mb"></div></div>
+      <div class="ctl"><p>Send a message across the river:</p><div><button type="button" data-say="Is it still available?">Is it still available?</button><button type="button" data-say="Can I see it today?">Can I see it today?</button></div><button type="button" class="cut" id="cut" aria-pressed="false">Cut the connection</button></div>
+    </div>
+    <ul class="points"><li><b>Reliable in production</b>Triaged issues in Sentry, planned the fixes and shipped them.</li><li><b>New features, start to finish</b>From the design document to the release.</li><li><b>Faster and better tested</b>Improved performance and grew the test suite.</li></ul>
+    <p class="tech">React, TypeScript, PWA, Sentry</p>
+  </article>
+
+  <article class="panel ds" aria-labelledby="h-ds">
+    <div class="ptext"><h3 id="h-ds">Design system and accessibility</h3><p>I owned the shared components that Divar’s product teams build with. I also started its accessibility work: I interviewed blind users, fixed the main flows and tested them again with real people.</p>
+      <ul class="ticks"><li>Every component and the whole colour palette made accessible</li><li>A dark theme that was widely used</li><li>Workshops and accessibility tests for other teams</li></ul>
+      <p class="quote">Surveys showed that blind and low-vision users were very satisfied.</p><p class="tech">React, headless UI, theming, i18n</p></div>
+    <div class="wall"><div class="tiles" id="tiles">
+      <div class="tile o">{{flower}}</div><div class="tile"><button type="button" class="c-btn">Contact</button></div><div class="tile"><button type="button" class="c-sw" role="switch" aria-checked="true" aria-label="Notifications"></button></div><div class="tile o">{{sprig}}</div>
+      <div class="tile"><button type="button" class="c-ck" role="checkbox" aria-checked="true" aria-label="Free delivery"></button></div><div class="tile o">{{sprig}}</div><div class="tile w"><label class="c-in">Search<input type="text" value="Bicycle" autocomplete="off"></label></div>
+      <div class="tile w"><div class="c-seg" role="group" aria-label="Condition"><button type="button" aria-pressed="false">New</button><button type="button" aria-pressed="true">Used</button></div></div><div class="tile o">{{flower}}</div><div class="tile"><button type="button" class="c-like" aria-pressed="true" aria-label="Save ad"><svg viewBox="0 0 24 24"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500A4.800 4.800 0 0 1 12 6.800a4.800 4.800 0 0 1 9.500 1.700c0 3.500-2.500 7-9.500 12z"/></svg></button></div>
+      <div class="tile o">{{sprig}}</div><div class="tile w"><label class="c-rg">Distance<input type="range" min="1" max="50" value="24"></label></div><div class="tile o">{{flower}}</div>
+    </div>
+    <div class="wctl"><button type="button" id="dk" aria-pressed="false">Dark theme</button><p><b>Screen reader</b><span id="sr">Focus or point at a component.</span></p></div></div>
+  </article>
+
+  <div class="two"><article class="card"><h3>Notifications from scratch</h3><p>When Divar lost its notification provider, I built an in-house replacement. I also worked on the metrics and reporting system.</p><div class="pushes" aria-hidden="true"><i><b></b>New message</i><i><b></b>Your ad is live</i><i><b></b>Price dropped</i></div></article>
+  <article class="card"><h3>Releases teams could trust</h3><p>I built testing infrastructure and CI/CD pipelines, reviewed code across teams and helped hire engineers.</p><ol class="pipe" aria-label="Release pipeline"><li>Unit</li><li>Integration</li><li>End-to-end</li><li>Live</li></ol><p class="tech">Docker, Kubernetes, CI/CD</p></article></div>
+</section>
+
+<section class="case in" id="balad" aria-labelledby="h-balad">
+  <header><div><h2 id="h-balad">Balad</h2><p class="role">Frontend Developer, Mar – Nov 2022</p></div><p class="fig"><b>10M+</b> people a month</p></header>
+  <article class="panel split"><div class="ptext"><p class="intro">A maps and navigation app. I worked on its web frontend.</p><ul class="ticks"><li><b>Maps, places and navigation:</b> new features for each</li><li><b>Core Web Vitals:</b> much better with server-side rendering and monitoring</li><li><b>Design system:</b> designed and packaged for reuse</li><li><b>CI/CD:</b> set up for several projects</li></ul><p class="tech">Next.js, React, TypeScript, Material UI</p></div>
+  <div class="map" id="map">{{map}}<div class="dir"><p>From Neustadt to</p><div role="group" aria-label="Destination"><button type="button" data-to="church" aria-pressed="true">Frauenkirche</button><button type="button" data-to="tu" aria-pressed="false">TU Dresden</button><button type="button" data-to="wonder" aria-pressed="false">Blue Wonder</button></div><p class="eta"><b id="eta">8 min</b></p></div></div></article>
+</section>
+
+<section class="case in" id="ostadkar" aria-labelledby="h-ost">
+  <header><div><h2 id="h-ost">Ostadkar</h2><p class="role">Frontend Developer, Aug 2021 – Mar 2022</p></div><p class="fig"><b>2</b> products on one design system</p></header>
+  <article class="panel split flip"><div class="house" id="house"><div class="hs">{{house}}<button type="button" data-job="0" style="--x:9%;--y:21%">Paint the bedroom</button><button type="button" data-job="1" style="--x:51%;--y:21%">Repair the washing machine</button><button type="button" data-job="2" style="--x:9%;--y:46%">Fix the lamp</button><button type="button" data-job="3" style="--x:51%;--y:46%">Fix the tap</button></div></div>
+  <div class="ptext"><p class="intro">A platform that connects people with home-service professionals. I worked on both sides: the customer apps and the back office.</p>
+    <div class="office"><p><b>Back office</b><span>Pick a room to book a job</span></p><ul id="jobs"><li><i></i>Bedroom painting<em>Booked</em></li><li><i></i>Washing machine<em>Booked</em></li><li><i></i>Living room lamp<em>Booked</em></li><li><i></i>Kitchen tap<em>Booked</em></li></ul></div>
+    <ul class="ticks"><li><b>Shared design system,</b> published as npm packages</li><li><b>Smaller bundles</b> and better test coverage</li></ul><p class="tech">React, TypeScript, Redux, Storybook, Lerna, Rollup, Jest</p></div></article>
+</section>
+
+<section class="case night deep" id="nfdi" aria-labelledby="h-nfdi"><div class="in">
+  <header><div><h2 id="h-nfdi">NFDI4Earth</h2><p class="role">Full-Stack Software Developer, Aug 2025 – Jul 2026</p></div><p class="fig"><b>910k</b> datasets in one knowledge graph</p></header>
+  <div class="split earth"><div class="ptext"><p class="intro">A search platform for Earth science. I worked on the FastAPI backend and the whole React frontend.</p><ul class="ticks"><li><b>Pipelines</b> that collect publications and enrich them from open APIs, built and tested</li><li><b>Map features</b> that connect the graph with GIS tools</li><li><b>End-to-end tests</b> running in CI</li></ul><p class="tech">Python, FastAPI, Redis, React, TypeScript, SPARQL, Playwright</p></div>
+  <div class="dig" id="dig" data-on="water">{{bastei}}<div class="find" role="group" aria-label="Highlight a topic"><span>Find links about</span><button type="button" data-t="water" aria-pressed="true">Water</button><button type="button" data-t="climate" aria-pressed="false">Climate</button><button type="button" data-t="soil" aria-pressed="false">Soil</button><button type="button" data-t="rock" aria-pressed="false">Rock</button></div></div></div>
+</div></section>
+
+<section class="case in" id="now" aria-labelledby="h-now">
+  <header><div><h2 id="h-now">Also in Dresden</h2></div></header>
+  <div class="cards three"><article class="card art">{{opera}}<div><h3>YETI Fellowship</h3><p class="role">IT Team Lead, since Oct 2026</p><p>I lead a team of five. We launched the blog and the applications portal, and I introduced OKRs and security reviews.</p></div></article>
+  <article class="card art">{{graph}}<div><h3>Interactive Media Lab</h3><p class="role">Frontend Developer, Aug 2025 – Jul 2026</p><p>I built search, a minimap and export for the <a href="https://tools.iccl.inf.tu-dresden.de/nemo/next/">Nemo Explain Visualizer</a>, a tool for very large graphs, and co-wrote <a href="https://ceur-ws.org/Vol-4230/dl-paper21.pdf">a workshop paper</a>.</p></div></article>
+  <article class="card art">{{net}}<div><h3>Communication Networks</h3><p class="role">Software Engineer, since Aug 2026</p><p>Simulation software for 5G and time-sensitive networks at TU Dresden. Part of it shipped in the open-source simulator <a href="https://github.com/inet-framework/inet/pull/1426">INET</a>.</p></div></article></div>
+</section>
+</div>
+
+<section class="case in" id="projects" aria-labelledby="h-pro">
+  <header><div><h2 id="h-pro">Projects</h2></div></header>
+  <div class="cards duo">
+    <article class="card art"><div class="pic team" id="team" aria-hidden="true"><div class="side"><b></b><i class="on"></i><i></i><i></i><i></i></div><div class="pane"><p>Saturday training</p><div class="att"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="cnt"><b id="att">5</b> of 8 coming</div><div class="week"><i></i><i></i><i class="t"></i><i></i><i></i><i class="t"></i><i></i></div></div></div><div><h3>Teamschaft</h3><p>A web app for running sports clubs, with areas for members, club admins and photographers. I built the entire frontend alone, including separate test and live deployments.</p><p class="tech">Next.js, React, TypeScript, Tailwind CSS, Google Cloud Run</p></div></article>
+    <article class="card art"><div class="pic game" id="game" aria-hidden="true"><svg viewBox="20 -34 620 350"><g fill="none" class="pipeln"><path id="g1" d="M90 90C170 90 170 160 270 160"/><path id="g2" d="M90 230C170 230 170 160 270 160"/><path id="g3" d="M270 160C340 160 330 80 400 80"/><path id="g4" d="M270 160C340 160 330 240 400 240"/></g><g id="crates"></g><g fill="#f8faff"><path d="M60 110V84l16 10V84l16 10V84l16 10v16ZM60 250v-26l16 10v-10l16 10v-10l16 10v16ZM240 184v-34l30-18 30 18v34Z"/><path d="M378 58h44v40h-44zM378 218h44v40h-44z"/></g><path d="M262 184v-20h16v20zM394 98V82h12v16zM394 258v-16h12v16zM67 100h6v5h-6zM81 100h6v5h-6zM95 100h6v5h-6zM67 240h6v5h-6zM81 240h6v5h-6zM95 240h6v5h-6zM384 66h8v7h-8zM408 66h8v7h-8zM384 226h8v7h-8zM408 226h8v7h-8z" fill="#3554c4"/></svg><ol id="board"></ol></div><div><h3>Gamein</h3><p>A live multiplayer game about running a supply chain, with more than 3,000 players in real time. I built the whole frontend, from sign-up to the leaderboard.</p><p class="tech">React, SVG, WebSockets, Docker, Nginx</p></div></article>
+  </div>
+  <div class="cards three">
+    <article class="card art"><div class="pic mini probe" aria-hidden="true"><i style="--v:.86"></i><i style="--v:.64"></i><i style="--v:.92"></i><i style="--v:.48"></i><i style="--v:.73"></i></div><div><h3>Downstream Studio</h3><p>An app for testing what protein embeddings really know. A collaboration, with React and PyTorch.</p><p class="links"><a href="https://github.com/Afshin-Zanganeh/downstream-studio">Code</a></p></div></article>
+    <article class="card art"><div class="pic mini sage" aria-hidden="true"><p>I told you not to come here.</p><p>And yet you left the door open.</p><div><b>Scene 12</b><span>Tense</span><span>2 characters</span></div></div><div><h3>SceneSage</h3><p>Turns a film’s subtitles into scenes with plot, characters and mood, using language models.</p><p class="links"><a href="https://github.com/Afshin-Zanganeh/SceneSage">Code</a></p></div></article>
+    <article class="card art"><div class="pic mini sort" id="sort" aria-hidden="true"></div><div><h3>Sorting, side by side</h3><p>Three algorithms race on the same numbers, step by step, in D3.js.</p><p class="links"><a href="https://afshin-zanganeh.github.io/d3-sort-visualizer/">Open the demo</a><a href="https://github.com/Afshin-Zanganeh/d3-sort-visualizer">Code</a></p></div></article>
+    <article class="card art"><div class="pic mini wheel" aria-hidden="true"><svg viewBox="0 0 240 130"><g class="spin"><circle cx="78" cy="65" r="42" fill="none" class="s1" stroke-width="10"/><path d="M36 65h84M78 65v42" class="s1" stroke-width="9"/><circle cx="78" cy="65" r="11" fill="#ffc61a"/></g><g class="car"><path d="M153 46v14M201 46v14M153 76v14M201 76v14" class="s1" stroke-width="7" stroke-linecap="round"/><rect x="158" y="36" width="38" height="62" rx="12" class="f1"/><path class="f2" d="M164 54q13-6 26 0l-3 11h-20zM167 84h20l2 6h-24z"/></g></svg></div><div><h3>A real car, from a browser</h3><p>Steer a physical car from a web page on a laptop or phone, over MQTT.</p><p class="links"><a href="https://github.com/Afshin-Zanganeh/remotely-controlled-car">Code</a></p></div></article>
+    <article class="card art"><div class="pic mini words" aria-hidden="true"><svg viewBox="0 0 240 130"><path class="vec" d="M52 40 162 28M66 96 176 84"/><g class="f1"><circle cx="48" cy="40" r="6"/><circle cx="62" cy="96" r="6"/></g><g fill="#ffc61a"><circle cx="168" cy="27" r="6"/><circle cx="182" cy="83" r="6"/></g><text x="36" y="26">king</text><text x="152" y="14">queen</text><text x="48" y="118">man</text><text x="164" y="106">woman</text></svg></div><div><h3>Word2Vec from scratch</h3><p>Word embeddings without a machine-learning framework, with semantic search on top.</p><p class="links"><a href="https://github.com/Afshin-Zanganeh/word2vec-lab">Code</a></p></div></article>
+    <article class="card art"><div class="pic mini mol" aria-hidden="true"><svg viewBox="0 0 240 130"><g class="s1" stroke-width="4" fill="none"><path d="M50 44 90 25 122 52 108 92 66 90ZM122 52l46-14 30 26-12 38M168 38l8-20"/></g><g class="f1"><circle cx="50" cy="44" r="10"/><circle cx="122" cy="52" r="12"/><circle cx="66" cy="90" r="9"/><circle cx="198" cy="64" r="10"/></g><g fill="#ffc61a"><circle cx="90" cy="25" r="10"/><circle cx="108" cy="92" r="10"/><circle cx="168" cy="38" r="12"/><circle cx="186" cy="102" r="9"/><circle cx="176" cy="16" r="6"/></g></svg></div><div><h3>AI for drug discovery</h3><p>Trained graph neural networks and designed a database with more than 200 million protein interactions.</p></div></article>
+  </div>
+</section>
+
+<section class="case in" id="skills" aria-labelledby="h-sk"><header><div><h2 id="h-sk">Skills</h2></div></header>{{skills}}</section>
+
+<section class="case in" id="education" aria-labelledby="h-ed"><header><div><h2 id="h-ed">Education</h2></div></header>
+  <div class="edu"><div class="eg">
+    <div><p class="yr">2024 – now</p><h3>MSc Computational Modeling and Simulation</h3><p>TU Dresden, visual computing track, with a SECAI scholarship and the best possible grade in Visual Computing Basics.</p></div>
+    <div><p class="yr">2019 – 2023</p><h3>BSc Computer Engineering</h3><p>First of about 100 students after year three. Teaching assistant in 11 course runs.</p></div>
+    <div><p class="yr">2026</p><h3>AI courses, DeepLearning.AI</h3><p>Context engineering, agent harness engineering and teamwork for AI-assisted development.</p></div>
+    <div><p class="yr">Languages</p><h3>English, German, Persian</h3><p>English at professional level (IELTS 7.5), German at B1, Persian as native language.</p></div>
+  </div>{{zwinger}}</div>
+</section>
+
+<section class="end night" id="contact" aria-labelledby="h-con"><div class="in say"><h2 id="h-con">Let’s build something people rely on</h2><p class="lead">LinkedIn is the fastest way to reach me.</p><p class="actions"><a class="btn primary" href="https://www.linkedin.com/in/afshin-zanganeh">Message me on LinkedIn</a><a class="btn" href="https://github.com/Afshin-Zanganeh">GitHub</a></p></div>
+  <div class="pano">{{city2}}<div class="run tram">{{tramSvg}}</div>{{bridgeSvg}}</div></section>
+</main>
+</body>
+</html>
