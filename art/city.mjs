@@ -109,7 +109,7 @@ export const wonder = () => { // the Blue Wonder, seen from the meadow
 };
 
 // Far skyline, 1500 wide and repeatable: hills, roofs and small towers.
-export const far = () => { let x = 0, k = 9, o = p("M0-60C120-110 260-120 400-84S700-60 860-112 1220-130 1500-60V0H0Z", "#1f467a", 'opacity=".8"'); while (x < 1500) { k = (k * 16807) % 2147483647; const w = Math.min(38 + (k % 40), 1500 - x), h = 30 + ((k >> 5) % 46), t = k % 7; o += p(`M${x} 0V${-h}${t % 3 ? `L${x + w / 2} ${-h - 17} ${x + w} ${-h}` : `H${x + w}`}V0Z`, "#28538a") + (t > 2 && w > 30 ? r(x + 11, -h + 10, 5, 7, Y, 'opacity=".55"') + r(x + 23, -h + 10, 5, 7, Y, 'opacity=".35"') : ""); if (t === 5) o += p(`M${x + 8} ${-h}v-46q0-10 7-14l1-26 1 26q7 4 7 14v46z`, "#28538a"); x += w; } return o; };
+export const far = () => { let x = 0, k = 9, o = p("M0-60C120-110 260-120 400-84S700-60 860-112 1220-130 1500-60V0H0Z", "#1f467a", 'opacity=".8"'); while (x < 1500) { k = (k * 16807) % 2147483647; const w = Math.min(38 + (k % 40), 1500 - x), h = 30 + ((k >> 5) % 46), t = k % 7; o += p(`M${x} 0V${-h}${t % 3 ? `L${x + w / 2} ${-h - 17} ${x + w} ${-h}` : `H${x + w}`}V0Z`, "#28538a");  if (t === 5) o += p(`M${x + 8} ${-h}v-46q0-10 7-14l1-26 1 26q7 4 7 14v46z`, "#28538a"); x += w; } return o; };
 
 // One span of the sandstone bridge (260 wide, 0 = rails, below it the river).
 export const span = () => {
@@ -118,20 +118,29 @@ export const span = () => {
     p("M18 74A112 52 0 0 1 242 74", "none", `stroke="${E}" stroke-width="5" opacity=".7"`) + seq(13, (i) => { const a = Math.PI * (0.07 + i * 0.0717), X = 130 - 112 * Math.cos(a), Z = 74 - 52 * Math.sin(a); return `<path d="M${X.toFixed(1)} ${Z.toFixed(1)}L${(130 - 128 * Math.cos(a)).toFixed(1)} ${(74 - 66 * Math.sin(a)).toFixed(1)}" stroke="${S2}" stroke-width="2.500"/>`; }) +
     r(0, 0, 260, 7, E) + r(0, 13, 260, 3, S2) + p("M-20 22h40v52a20 14 0 0 1-40 0zM240 22h40v52a20 14 0 0 1-40 0z", S) + r(-24, 18, 48, 7, E) + r(236, 18, 48, 7, E) + p("M-12 32h24v26h-24zM248 32h24v26h-24z", S2);
 };
-export const lamp = () => p("M-3 0V-92H3V0Z", "#4b6b98") + r(-7, -6, 14, 6, "#4b6b98") + p("M-24-96Q-24-84 0-84T24-96", "none", 'stroke="#4b6b98" stroke-width="4"') + [-24, 0, 24].map((x) => c(x, x ? -104 : -112, 17, Y, 'opacity=".16"') + c(x, x ? -104 : -112, 7.5, "#fff0b0")).join("") + r(-2, -106, 4, 20, "#4b6b98");
+export const lamp = () => p("M-2.5 0V-92H3V0Z", "#4b6b98") + r(-7, -6, 14, 6, "#4b6b98") + p("M-24-96Q-24-84 0-84T24-96", "none", 'stroke="#4b6b98" stroke-width="4"') + [-24, 0, 24].map((x) => c(x, x ? -104 : -112, 17, Y, 'opacity=".16"') + c(x, x ? -104 : -112, 7.5, "#fff0b0")).join("") + r(-2, -106, 4, 20, "#4b6b98");
 
-// The tram: low-floor, five sections, 520 long. Doors carry classes so they can open.
-export const tram = () => {
-  const G = "#16304f", S = "#e0ac18", W = 520;
-  const person = (x, f, h, s = 1) => `<g transform="translate(${x} -31) scale(${s})">${c(0, -23, 6, h)}${p("M-10 0q0-16 10-16t10 16z", f)}</g>`;
-  const door = (x) => r(x, -78, 44, 66, C.cream) + p(`M${x + 10}-12v-26q0-11 12-11t12 11v26z`, [C.coral, C.mint, C.blue][x % 3]) + c(x + 22, -57, 7, "#c98a5c") + ["dl", "dr"].map((k, i) => `<g class="${k}">${r(x + i * 22, -78, 22, 66, S)}${r(x + 3.5 + i * 22, -73, 15, 42, G, 'rx="2"')}</g>`).join("");
-  const wheel = (x) => `<g transform="translate(${x} -8)"><g class="wh">${c(0, 0, 9, C.ink)}${c(0, 0, 4, "#7d95b8")}<path d="M-7 0H7M0-7V7" stroke="#7d95b8" stroke-width="1.600"/></g></g>`;
-  return p("M236-92l26-26h34M262-118l-20 26", "none", 'stroke="#8ea6c8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"') + r(200, -98, 96, 9, S, 'rx="4"') + r(70, -96, 60, 7, S, 'rx="3"') + r(370, -96, 70, 7, S, 'rx="3"') +
-    r(24, -16, W - 48, 10, C.ink, 'rx="4"') + [66, 96, 206, 236, 306, 336, 426, 456].map(wheel).join("") +
-    p(`M44-90H${W - 44}Q${W - 26}-90 ${W - 18}-74L${W - 3}-30Q${W}-12 ${W - 16}-12H16Q0-12 3-30L18-74Q26-90 44-90Z`, Y) +
-    p(`M44-79H${W - 44}Q${W - 33}-79 ${W - 28}-68L${W - 16}-34H16L28-68Q33-79 44-79Z`, G) +
-    [[62, C.coral, "#e9b48c"], [84, C.cream, "#8d5a3b"], [176, C.mint, "#e9b48c"], [262, C.blue, "#c98a5c"], [284, C.coral, "#5d3a28"], [345, C.cream, "#e9b48c"], [446, C.mint, "#8d5a3b"]].map(([x, f, h]) => person(x, f, h)).join("") + person(484, "#2b5389", "#e9b48c", 0.92) + p("M477-55h14l3 3h-18z", C.ink) +
-    p(`M9-26H${W - 9}`, "none", `stroke="${C.cream}" stroke-width="5"`) + p("M40-73l70 0-34 38h-34zM250-73h20l-34 38h-20z", "#fff", 'opacity=".07"') +
-    [156, 260, 364].map((x) => r(x - 4, -91, 8, 80, C.ink) + r(x - 1, -91, 2, 80, "#33507a")).join("") + door(108) + door(188) + door(292) + door(388) +
-    r(W - 104, -89, 56, 9, C.ink, 'rx="2"') + `<text x="${W - 76}" y="-81.500" font-size="8.500" text-anchor="middle" fill="${Y}">4 Laubegast</text>` + c(W - 11, -21, 5, "#fff") + c(11, -21, 4, C.coral);
+// The tram: a modern low-floor car with one glass ribbon. `n` is the number of middle sections.
+// Doors carry classes so they can open.
+export const tramLength = (n) => 270 + n * 125;
+export const tram = (n) => {
+  const W = tramLength(n), G = "#14294a", G2 = "#1f3d68", S = "#e9b91f", R = "#c3cedd", id = `g${n}`;
+  const rider = (x, h = 0) => `<g fill="#5f83b3">${c(x, -57 - h, 5, "#5f83b3")}<path d="M${x - 9}-38v${-4 - h}q0-9 9-9t9 9v${4 + h}z"/></g>`;
+  const door = (x) => r(x - 2, -78, 42, 66, S, 'rx="4"') + r(x + 1, -75, 36, 62, "#ffe9a8", 'rx="2"') + ["dl", "dr"].map((k, i) => `<g class="${k}">${r(x + 1 + i * 18, -75, 18, 62, G2, 'rx="2"')}${r(x + 3 + i * 18, -73, 14, 57, G, 'rx="1.5"')}${r(x + (i ? 21 : 15), -46, 1.6, 14, R)}</g>`).join("");
+  const wheel = (x) => `<g transform="translate(${x} -8)"><g class="wh">${c(0, 0, 8, "#26344c")}${c(0, 0, 3.4, R)}<path d="M0-6.500V6.500" stroke="${R}" stroke-width="1.400"/></g></g>`;
+  const joints = [135, ...Array.from({ length: n }, (_, i) => 135 + (i + 1) * 125)], doors = [58, ...Array.from({ length: n }, (_, i) => 135 + i * 125 + 44), W - 116];
+  const bogies = [32, ...Array.from({ length: n }, (_, i) => 135 + i * 125 + 14), W - 62].flatMap((x) => [x, x + 24]);
+  const shell = `M32-90H${W - 60}C${W - 38}-90 ${W - 27}-80 ${W - 19}-58L${W - 7}-34C${W - 2}-26 ${W}-22 ${W}-16Q${W}-8 ${W - 10}-8H9Q0-8 0-17V-58Q0-90 32-90Z`;
+  return `<defs><clipPath id="${id}"><path d="${shell}"/></clipPath></defs>` +
+    // roof: equipment boxes and a single-arm pantograph
+    r(40, -95, 58, 6, R, 'rx="2"') + r(W - 150, -95, 62, 6, R, 'rx="2"') + p(`M${W / 2 - 24}-91L${W / 2 + 6}-104 ${W / 2 - 12}-119M${W / 2 - 26}-119.500h28`, "none", `stroke="${R}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"`) + r(W / 2 - 34, -94, 30, 5, R, 'rx="2"') +
+    r(20, -13, W - 44, 8, "#0b1626", 'rx="3"') + bogies.map(wheel).join("") +
+    p(shell, Y) + `<g clip-path="url(#${id})">` +
+    r(0, -17, W, 12, "#26344c") + r(0, -19, W, 2, S) + r(0, -90, W, 4, "#ffe07a") +
+    // glass ribbon that runs into the windscreen
+    p(`M12-76H${W - 60}C${W - 42}-76 ${W - 36}-70 ${W - 30}-56L${W - 21}-38H12Z`, G) + p(`M${W - 58}-76C${W - 42}-76 ${W - 36}-70 ${W - 30}-56L${W - 21}-38H${W - 58}Z`, G2) + p(`M${W - 52}-73C${W - 42}-72 ${W - 38}-66 ${W - 33}-55L${W - 27}-42Z`, "#fff", 'opacity=".22"') +
+    [22, 40].map((x, i) => rider(x, i * 2)).join("") + Array.from({ length: n }, (_, i) => rider(135 + i * 125 + 24, i) + rider(135 + i * 125 + 106, 2 - i)).join("") + rider(W - 48, 1) +
+    joints.map((x) => r(x - 6, -90, 12, 80, "#26344c") + r(x - 3, -90, 1.5, 80, "#46597a") + r(x + 1.5, -90, 1.5, 80, "#46597a")).join("") + "</g>" +
+    doors.map(door).join("") +
+    r(W - 21, -29, 12, 4.5, "#fff", 'rx="2.200" transform="rotate(14 ' + (W - 15) + ' -27)"') + r(2, -34, 4, 12, C.coral, 'rx="2"');
 };

@@ -1,7 +1,7 @@
 // Scrolling drives the tram. One number, `pos`, places everything: 0 is the first stop, 1 the second, and so on.
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
 const root = document.documentElement, body = document.body;
-const stops = $$(".stop"), last = stops.length - 1, track = $("#track"), tram = $("#tram"), cars = $(".cars"), map = $(".map ol");
+const stops = $$(".stop"), last = stops.length - 1, track = $("#track"), tram = $("#tram"), map = $(".map ol");
 const L = Object.fromEntries(["far", "mid", "bridge", "lamps", "moon", "sun", "dawn", "day", "stars", "river"].map((k) => [k, $("." + k)]));
 const wheels = $$(".wh"), mapLinks = $$(".map a"), topLinks = $$("header nav a");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -12,7 +12,7 @@ let flat = false, u = 1, gap = 1, step = 1, H = 1, pos = 0, shown = -1, raf = 0,
 // A very low window, such as a phone held sideways, has no room for the scene: show the plain list there.
 function measure() {
   H = innerHeight;
-  flat = H < 540;
+  flat = H < 325 || (H < 540 && innerWidth < 600);
   root.classList.toggle("js", !flat);
   if (flat) { track.style.transform = ""; $("#ruler").style.height = 0; return 0; }
   // Read the CSS lengths back in pixels, so the styles stay the only place that defines them.
@@ -118,7 +118,7 @@ if (calm.matches) still(true);
 
 // Click the tram and it rings.
 let audio;
-cars.addEventListener("click", () => {
+tram.addEventListener("click", () => {
   audio ??= new AudioContext();
   for (const wait of [0, 0.18]) for (const [m, v] of [[1, 0.14], [2.76, 0.045]]) {
     const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + wait;

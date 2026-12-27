@@ -13,7 +13,7 @@ const icon = (i) => readFileSync(new URL(`icons/${i}.svg`, root), "utf8").match(
 const card = (s) => `<div class="card" style="--line:var(--${s.line})">${s.when ? `<p class="when"><b>${s.role}</b><span>${s.when}</span></p>` : ""}<h2>${s.name ?? s.label}</h2><p>${s.text}</p>` +
   (s.stats ? `<dl>${s.stats.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join("")}</dl>` : "") + links(s.links) + (s.skills ? `<ul class="chips" aria-label="Skills used">${s.skills.map((k) => `<li>${k}</li>`).join("")}</ul>` : "") + "</div>";
 const body = (s) => s.hero
-  ? `<div class="hello"><h1>Afshin Zanganeh</h1><p class="job">Frontend and full-stack engineer</p><p class="lead">I’ve spent five years building products for millions of people. Take the tram and see what I made at each stop.</p><p class="links"><a class="go" href="#ostadkar">Start the ride</a><a href="https://www.linkedin.com/in/afshin-zanganeh">LinkedIn</a><a href="https://github.com/Afshin-Zanganeh">GitHub</a></p></div>`
+  ? `<div class="hello"><h1>Afshin Zanganeh</h1><p class="job">Frontend and full-stack engineer</p><p class="lead">I’ve spent five years building products for millions of people. Each stop shows something I made.</p><p class="links"><a class="go" href="#ostadkar">Start the ride</a><a href="https://www.linkedin.com/in/afshin-zanganeh">LinkedIn</a><a href="https://github.com/Afshin-Zanganeh">GitHub</a></p></div>`
   : s.stalls ? `<h2 class="over">${s.name}</h2><div class="stalls">${s.stalls.map((t) => `<article style="--line:var(--${t.color})"><div class="pic">${pics[t.pic]}</div><div class="tx"><h3>${t.name}</h3><p>${t.text}</p><p class="tech">${t.tech}</p>${links(t.links)}</div></article>`).join("")}</div>`
   : s.board ? `<div class="board"><h2>Skills</h2>${board.map(([c, t, l]) => `<div class="r" style="--line:var(--${c})"><h3>${t}</h3><ul>${l.map(([i, k, f]) => `<li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${f}" d="${icon(i)}"/></svg></i>${k}</li>`).join("")}</ul></div>`).join("")}</div>`
   : card(s);
@@ -22,11 +22,11 @@ const stars = Array.from({ length: 90 }, (_, i) => `<circle cx="${(rnd() * 1600)
 const uri = (w, h, y, b) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${y} ${w} ${h}">${b}</svg>`)}")`;
 const out = {
   STARS: `<svg class="stars" viewBox="0 0 1600 850" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff3d6">${stars}</g></svg>`,
-  LANDS: stops.map((s, i) => svg("land", s.land === "wonder" ? 760 : 620, 470, 4, (s.land === "row" || s.land === "row2" || s.land === "altmarkt" || s.land === "neustadt" ? "" : A.tree(-285, 0.8) + A.tree(282, 0.9)) + lands[s.land](), `;--i:${i}`)).join("\n"),
+  LANDS: stops.map((s, i) => svg(s.hero ? "land hero" : "land", s.land === "wonder" ? 760 : 620, 470, 4, (s.land === "row" || s.land === "row2" || s.land === "altmarkt" || s.land === "neustadt" ? "" : A.tree(-285, 0.8) + A.tree(282, 0.9)) + lands[s.land](), `;--i:${i}`)).join("\n"),
   TREES: stops.map((_, i) => svg("land grove", 260, 160, 4, A.tree(-80, 1) + A.tree(-20, 1.35) + A.tree(50, 1.05) + A.tree(100, 0.8), `;--i:${i + 0.5}`)).join(""),
   STOPS: stops.map((s, i) => `<section class="stop${s.stalls ? " market" : ""}${s.big ? " big" : ""}" id="${s.id}" data-i="${i}" style="--i:${i}"${s.hero ? "" : ` aria-label="${s.name ?? s.label}"`}>${s.prop ? svg("prop", 360, 270, 6, props[s.prop]) : ""}${body(s)}</section>`).join("\n"),
-  TRAM: svg("cars", 600, 130, 4, A.tram(), "", 0),
-  MAP: stops.map((s, i) => `<li${s.big ? ' class="big"' : ""}><a href="#${s.id}" data-i="${i}"><span>${s.label}</span></a></li>`).join(""),
+  TRAM: svg("cars long", A.tramLength(2), 130, 4, A.tram(2), "", 0) + svg("cars short", A.tramLength(0), 130, 4, A.tram(0), "", 0),
+  MAP: stops.map((s, i) => `<li${s.big ? ' class="big"' : ""}><a href="#${s.id}" data-i="${i}"><span>${s.label}</span><em aria-hidden="true">${i + 1} of ${n}</em></a></li>`).join(""),
   N: n,
 };
 writeFileSync(new URL("index.html", root), readFileSync(new URL("page.html", import.meta.url), "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => out[k]));

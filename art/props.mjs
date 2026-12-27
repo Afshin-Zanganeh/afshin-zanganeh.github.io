@@ -1,6 +1,6 @@
 // One big object for every stop. It stands on y = 0 and is about 200 tall.
 import { C, at } from "./city.mjs";
-const O = `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
+const O = `stroke="${C.ink}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
 const N = `fill="none" ${O}`;
 const r = (x, y, w, h, f, rx = 0, o = O) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${o}/>`;
 const c = (x, y, q, f, o = O) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${o}/>`;

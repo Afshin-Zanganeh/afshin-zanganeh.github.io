@@ -41,7 +41,7 @@ export const stops = [
   { id: "study", label: "Study", name: "TU Dresden", land: "beyer", prop: "study", line: "yellow", when: "2024 – now", role: "MSc Computational Modeling and Simulation",
     text: "I follow the visual computing track. Before that, a BSc in Computer Engineering, where I was also a teaching assistant in 11 course runs.",
     stats: [["1st", "of about 100 in my BSc, after year three"], ["B1", "German, and professional English"]] },
-  { id: "contact", label: "Contact", name: "Say hello", land: "wonder", prop: "letter", line: "yellow", end: true, text: "Thanks for riding along. LinkedIn is the fastest way to reach me, and I’d like to hear what you’re building.",
+  { id: "contact", label: "Contact", name: "Get in touch", land: "wonder", prop: "letter", line: "yellow", end: true, text: "LinkedIn is the fastest way to reach me.",
     links: [["Message me on LinkedIn", LI], ["GitHub", GH]] },
 ];
 export const board = [
