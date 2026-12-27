@@ -1,18 +1,20 @@
 import { P, G, R, n, range, spread, rnd, arch, wall, round, ledge, joints, rail, wins, pil, gable, roof, dormer, statue, statues, turned, orb, lantern, tree, lamp, person } from "./draw.mjs";
 const both = (f) => f(-1) + f(1);
 
+/** Dark old stones reused in the rebuilt church. */
+const oldStones = (x, y, w, h, k, seed, half) => { const r = rnd(seed); let d = ""; for (let i = 0; i < k; i++) { const b = y + Math.floor((r() * h) / 4.5) * 4.5, q = half ? half(b) : w / 2, a = x + w / 2 - q + r() * (2 * q - 7); d += `M${n(a)} ${n(b)}h${n(4 + r() * 5)}v3.700h${n(-4 - r() * 3)}z`; } return P("old", d); };
 export const frauenkirche = () => {
   let s = "";
   // Drum and stone bell
   s += round(-60, 100, 120, 26) + wins(spread(-52, 52, 7), 103, 7, 15, { a: 1 }) + ledge(-60, 126, 120, 3);
-  s += turned([[63, 129], [56, 140], [52, 156], [51, 176], [48, 198], [41, 219], [30, 236], [20, 246]], "w2", 14, "fine");
+  s += turned([[63, 129], [56, 140], [52, 156], [51, 176], [48, 198], [41, 219], [30, 236], [20, 246]], "w2", 14, "fine") + oldStones(-60, 136, 120, 96, 26, 19, (y) => 50 - Math.max(0, y - 176) * 0.38);
   s += range(5).map((i) => { const a = (i - 2) * 0.52, x = 53 * Math.sin(a), w = 8 * Math.cos(a); return arch("hi", x, 146, w + 3, 17) + arch("ln", x, 146, w + 3, 17) + arch("g", x, 147, w, 13); }).join("");
   s += range(4).map((i) => { const a = (i - 1.5) * 0.55, x = 44 * Math.sin(a), w = 5 * Math.cos(a); return arch("hi", x, 200, w + 2, 10) + arch("g", x, 201, w, 7); }).join("");
   s += ledge(-22, 246, 44, 3, 3) + rail(-23, 249, 46, 6, 4) + G(0, 252, lantern(0, 25, 40, 3)) + turned([[15, 294], [13, 302], [8, 309], [6, 316], [6, 322], [3, 328], [1, 334]], "r", 5) + orb(333, 3, 18);
   // Corner stair towers
   s += both((k) => G(k * 66, 0, wall(-17, 88, 34, 52) + pil([-14, 14], 92, 4, 46) + wins([0], 97, 9, 30, { a: 1, p: "r" }) + ledge(-17, 140, 34, 4, 3) + turned([[19, 144], [16, 150], [14, 160], [9, 170], [7, 174]], "w2", 5, "fine") + G(0, 174, lantern(0, 13, 19, 3)) + turned([[8, 195], [7, 200], [3, 206], [1, 212]], "r", 4) + orb(211, 1.8, 8)));
   // Body: side bays, then the projecting centre
-  s += wall(-86, 0, 172, 98) + joints(-86, 0, 172, 14, 4.5) + ledge(-86, 14, 172, 2);
+  s += wall(-86, 0, 172, 98) + joints(-86, 0, 172, 14, 4.5) + oldStones(-86, 0, 172, 90, 46, 7) + ledge(-86, 14, 172, 2);
   s += pil([-83, -61, -39, 39, 61, 83], 16, 5, 76);
   s += wins([-72, -50, 50, 72], 22, 10, 26, { a: 1, p: "t" }) + wins([-72, -50, 50, 72], 62, 9, 22, { a: 1, p: "r" });
   s += ledge(-86, 92, 172, 5, 4) + rail(-86, 97, 172, 6, 10);

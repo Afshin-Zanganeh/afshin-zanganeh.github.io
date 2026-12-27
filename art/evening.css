@@ -1,0 +1,33 @@
+
+/* Evening on the Elbe: river blue page, limestone sheets, tram yellow */
+@font-face{font-family:Yeseva;font-weight:400;font-display:swap;src:url(fonts/yeseva-one-latin-400-normal.woff2)}
+html:root{--ink:#f5efe1;--soft:#b9c6c8;--rule:#36505d;--bg:#16303f;--tint:#24424f;--card:#f6f2e8;--blue:#fdc300;--on:#1b2a33;--acc:#2b5f82;--sh:0 1px 2px #0b1a2266,0 10px 24px -14px #0b1a22b0}
+.night{--soft:#b9c6c8;--sky:#17344d;--sky2:#8f9c93}
+.old{fill:#4b3d33;opacity:.34}
+h1,h2{font-family:Yeseva,Georgia,serif;font-weight:400;letter-spacing:-.006em}h1{font-size:clamp(40px,5.200vw,82px)}h2{line-height:1.120}h3{font-size:21px;font-weight:720;letter-spacing:-.015em}.fig b{white-space:nowrap;font-weight:720}
+.card,.panel,.edu,.icons li,.btn,.ph,.dir{--ink:#1b2a33;--soft:#54616a;--rule:#d9d3c3;--tint:#e9e6dc;--card:#f6f2e8;--blue:var(--acc);--on:#fff;color:var(--ink)}
+#divar{--acc:#9c4229}#balad{--acc:#2c6655}#ostadkar{--acc:#81550f}
+.card a:not(.btn),.panel a{text-decoration-color:var(--acc)}
+.panel,.card,.edu,.dig{border:0;border-radius:10px;box-shadow:var(--sh)}.panel{border-top:5px solid var(--acc)}#nfdi .dig{border-radius:10px}
+.btn{border-radius:8px;padding:12px 20px;box-shadow:none}.btn.primary{background:#fdc300;color:#1b2a33}.btn.primary:hover{background:#ffd23d}
+.ph{border-radius:12px}.dir{border-radius:8px}.ctl button,.dir button,.find button,.wctl button{border-radius:7px}.icons li{border-radius:6px;border:0}
+.scene,.house,.card.art>svg{background:linear-gradient(#1f4663,#7f9fa6 58%,#e3b27a)}.dig{background:linear-gradient(#17344d,#4f7588 30%,#d9b07e 54%)}.scene .ctl>p{color:#fff}.edu{background:linear-gradient(var(--card) 52%,#e6d9bd 74%,#c9b48c)}
+.scene .hill{fill:#4c6b66}.scene .far{opacity:.9}.scene{border-color:var(--rule)}
+.team{background:#93b8a6}.game{background:#23495f}
+
+/* The opening */
+.hero{background:#17344d;display:block;min-height:max(620px,min(100svh,64vw),49vw)}.hero .say{padding-top:clamp(34px,7vh,84px)}.hero .lead{max-width:27em}
+.stage{position:absolute;inset:0;overflow:hidden;container-type:size}.world{position:absolute;bottom:0;left:50%;width:100%;width:max(100cqw,169.420cqh);aspect-ratio:1440/850;transform:translateX(-50%)}
+.world>svg,.world>canvas{position:absolute;inset:0;width:100%;height:100%}.world{--g:#f6c768;--g2:#a9692f;--l:#fbdf9d;--lp:#fff0c4;--qw:#c9ab7c;--t:#3f5d48;--tl:#7e9c78;--d:#1b2a33;--ik:#1b2a33}.w-quay{--g2:#1c3a49}.w-town{filter:saturate(1.180) contrast(1.040) drop-shadow(0 0 14px #f4b86250);will-change:transform}.w-quay,.w-water,.magic,.fw{will-change:transform}
+.world .run.tram{bottom:11.550%;animation:ride 30s linear -11s infinite}.world .run.tram svg{width:25.070%}@keyframes ride{from{transform:translateX(-26%)}to{transform:translateX(101%)}}
+.js .w-town{animation:arise .9s ease-out both}@keyframes arise{from{opacity:0}}.still .w-town{animation:none!important}
+.end{background:linear-gradient(#16303f,#2f5f80 34%,#7f9fa6 52%,#dcb98a 66%,#16303f)}.end .clouds{display:none}.end>.fw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+
+/* Smaller projects read as a list, not as more boxes */
+.rows{margin-top:clamp(36px,4vw,56px)}.rows article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;padding:20px 0;border-top:1px solid var(--rule)}.rows article:last-child{border-bottom:1px solid var(--rule)}
+.rows .pic{border:0;border-radius:6px;height:116px;background:#e9e6dc;--ink:#1b2a33;color:#1b2a33}.rows .sage{background:#23495f;color:#fff;font-size:12.500px;line-height:1.300}.rows .sage div{font-size:12.500px;margin-top:6px}.rows .sage span:last-child{display:none}.rows .probe,.rows .sort{align-items:flex-end}.rows .probe i{width:20px;height:calc(var(--v)*92px)}.rows .sort{padding:0 18px}
+.rows article>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:center}.rows h3,.rows p{grid-column:1}.rows p:not(.links){color:var(--soft);max-width:44em}.rows .links{grid-column:2;grid-row:1/3;justify-content:flex-end}
+#line li:nth-child(n) a{--dot:#fdc300}#line a::before{box-shadow:0 0 0 3px #fdc300;background:var(--bg)}#line .big a::before{background:#fdc300}
+@media (max-width:1099px){.hero{min-height:0}.stage{position:relative;inset:auto;height:clamp(500px,76vw,720px);margin-top:-70px}}
+@media (max-width:760px){.stage{height:500px;margin-top:-76px}.world{left:calc(50cqw - 112.900cqh);transform:none}.end>.fw{height:60%}.rows article{grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}.rows .pic{height:78px}.rows .sage p:nth-child(2),.rows .sage div{display:none}.rows .sage p{font-size:11.500px;padding:0 6px}.rows .probe i{width:10px;height:calc(var(--v)*62px)}.rows .probe{gap:6px}.rows .sort{gap:2px;padding:0 8px}.rows article>div:last-child{display:block}.rows .links{margin-top:8px;justify-content:flex-start}}
+@media print{.stage,.fw{display:none}html:root,.card,.panel{--ink:#000;--soft:#333}body{background:#fff}}
