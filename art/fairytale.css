@@ -1,0 +1,29 @@
+
+/* Fairy tale: a dusk page with cream storybook cards */
+@font-face{font-family:Yeseva;font-weight:400;font-display:swap;src:url(fonts/yeseva-one-latin-400-normal.woff2)}
+html:root{--ink:#fff8ec;--soft:#cfc6ec;--rule:#4a4a94;--bg:#1c2566;--tint:#2c3480;--card:#fffaf2;--blue:#ffcf5a;--on:#2a1a5c;--acc:#5a48c4;--sh:0 18px 40px -18px #0b0e3d99}
+.night{--soft:#cfc6ec;--sky:#151a57;--sky2:#c25fa6}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='460' fill='%23fff'%3E%3Ccircle cx='40' cy='70' r='1.300' opacity='.5'/%3E%3Ccircle cx='190' cy='30' r='.9' opacity='.6'/%3E%3Ccircle cx='330' cy='120' r='1.500' opacity='.4'/%3E%3Ccircle cx='470' cy='60' r='1' opacity='.5'/%3E%3Ccircle cx='110' cy='230' r='1' opacity='.45'/%3E%3Ccircle cx='260' cy='300' r='1.400' opacity='.45'/%3E%3Ccircle cx='420' cy='260' r='.9' opacity='.6'/%3E%3Ccircle cx='60' cy='390' r='1.500' opacity='.35'/%3E%3Ccircle cx='350' cy='420' r='1' opacity='.55'/%3E%3Ccircle cx='500' cy='380' r='1.300' opacity='.4'/%3E%3C/svg%3E")}
+h1,h2,h3,.fig b,#line b,.eta b{font-family:Yeseva,Georgia,serif;font-weight:400!important;letter-spacing:-.008em!important}h1{font-size:clamp(40px,5.200vw,84px)}h2{line-height:1.120}h3{font-size:24px;line-height:1.220}.fig b{white-space:nowrap}
+.card,.panel,.edu,.icons li,.btn,.ph,.dir{--ink:#2a1a5c;--soft:#64567f;--rule:#e4d6ee;--tint:#f3e9fa;--card:#fffaf2;--blue:var(--acc);--on:#fff;color:var(--ink)}
+#divar{--acc:#b8336d}#balad{--acc:#17706b}#ostadkar{--acc:#a0540c}
+.card a:not(.btn),.panel a{text-decoration-color:var(--acc)}
+.panel,.card,.edu{border:0;box-shadow:0 0 0 3px var(--ring,#ffcf5a),0 0 38px -4px #ff9fc055}.panel{border-radius:28px}.card,.edu{border-radius:26px}
+#divar{--ring:#ffa3c4}#balad{--ring:#92e2d4}#projects,#now{--ring:#cbb9ff}
+.btn{border-radius:99px;padding:12px 22px;box-shadow:0 8px 22px -8px #0b0e3daa}.btn.primary{background:#ffcf5a;color:#2a1a5c}.btn.primary:hover{background:#ffdd86}
+.scene,.dig{border-color:var(--rule)}.dig{border:0;box-shadow:0 0 0 3px #ffcf5a,0 0 38px -4px #ff9fc055;border-radius:28px}
+.team,.game{--rule:#e4d6ee}
+
+/* The opening world */
+.hero{background:#151a57;display:block;min-height:max(620px,min(100svh,64vw),49vw)}.hero .say{padding-top:clamp(34px,7vh,84px)}.hero .lead{max-width:27em}h1{text-shadow:0 0 30px #ffcf5a66}
+.stage{position:absolute;inset:0;overflow:hidden;container-type:size}.world{position:absolute;bottom:0;left:50%;width:100%;width:max(100cqw,169.420cqh);aspect-ratio:1440/850;transform:translateX(-50%)}
+.world>svg,.world>canvas{position:absolute;inset:0;width:100%;height:100%}.world{--g:#ffcb52;--g2:#e8894a;--l:#ffe08a;--lp:#fff3b8;--qw:#c98fc0;--t:#3b6f86;--tl:#7fc0c0;--d:#2a1a5c;--ik:#241c5a}.w-quay{--g2:#2a2a70}.w-town{filter:drop-shadow(0 0 9px #ffc96a80);will-change:transform}.w-quay,.w-water,.magic,.fw{will-change:transform}
+.world .run.tram{bottom:11.550%;animation:ride 24s linear -9s infinite}.world .run.tram svg{width:25.070%}@keyframes ride{from{transform:translateX(-26%)}to{transform:translateX(101%)}}.world .tp,.world .pe{fill:#2a1a5c}
+.js .w-town{animation:arise 1.100s cubic-bezier(.2,.8,.2,1) both}@keyframes arise{from{transform:translateY(5%);opacity:0}}.still .w-town{animation:none!important}
+.end{background:linear-gradient(#1c2566,#4a2f94 34%,#b14fa6 62%,#1c2566)}.end>.fw{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.scene,.house,.card.art>svg{background:linear-gradient(#3b2f92,#b85ba8 55%,#ffab93)}.dig{background:linear-gradient(#151a57,#6a3a9c 30%,#c25fa6 52%)}.scene .ctl>p{color:#fff}.edu{background:linear-gradient(var(--card) 50%,#ffd3c4 74%,#e98bab)}
+.scene .hill{fill:#7d5aa8}.scene .far{opacity:.85}
+@media (max-width:1099px){.hero{min-height:0}.stage{position:relative;inset:auto;height:clamp(500px,76vw,720px);margin-top:-70px}}
+@media (max-width:760px){.stage{height:500px;margin-top:-76px}.world{left:calc(50cqw - 112.900cqh);transform:none}.end>.fw{height:60%}h3{font-size:22px}}
+@media print{.stage,.fw{display:none}html:root,.card,.panel{--ink:#000;--soft:#333}body{background:#fff}}
+.end{--cl:#d977b4}.end .clouds{display:none}#line li:nth-child(3) a{--dot:#b79dff}

@@ -2,14 +2,12 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const press = (b, v) => b.setAttribute("aria-pressed", v), pressed = (b) => b.getAttribute("aria-pressed") === "true";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/* Motion and night view */
+/* Motion */
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let still = false;
 const setStill = (v) => { still = v; root.classList.toggle("still", v); const m = $("#motion"); press(m, v); m.ariaLabel = m.title = v ? "Play animation" : "Pause animation"; };
 $("#motion").onclick = () => setStill(!still);
 reduced.addEventListener("change", (e) => setStill(e.matches)); setStill(reduced.matches);
-const night = $("#night"), showNight = () => { const v = root.classList.contains("dark"); press(night, v); $('meta[name="theme-color"]').content = v ? "#060d33" : "#eaf0fe"; }; showNight();
-night.onclick = () => { root.classList.toggle("dark"); showNight(); try { localStorage.theme = root.classList.contains("dark") ? "dark" : "light"; } catch {} };
 
 /* Header */
 const links = $$(".top nav a"), targets = links.map((a) => $(a.hash));
@@ -23,6 +21,32 @@ const reveal = new IntersectionObserver((es) => es.forEach((e) => { if (e.isInte
 for (const el of $$(".panel,.card,.dig")) { watch.observe(el); if (!still && el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); reveal.observe(el); } }
 const every = (el, ms, fn) => { watch.observe(el); setInterval(() => active(el) && fn(), ms); };
 const loop = (el, fn) => { watch.observe(el); let last = 0; requestAnimationFrame(function f(t) { const dt = Math.min(0.05, (t - last) / 1000); last = t; if (active(el)) fn(dt); requestAnimationFrame(f); }); };
+
+/* Fireworks, a ribbon of light round the church, and flags */
+const canvas = (c) => { const k = devicePixelRatio > 1 ? 1.5 : 1; c.width = 1440 * k; c.height = 850 * k; const g = c.getContext("2d"); g.scale(k, k); g.lineCap = "round"; return g; };
+const flash = ["#ffd76a", "#ff7fa5", "#7ce8dc", "#b8a2ff", "#fff3c9", "#ff9f6b"];
+for (const c of $$(".fw")) {
+  const g = canvas(c), end = !!c.closest(".end"), spots = end ? [[900, 170], [1230, 260], [700, 250], [1080, 120], [1340, 140]] : [[820, 190], [1200, 215], [690, 430], [1230, 330], [1040, 175], [1380, 330], [850, 260]];
+  let sparks = [], wait = 0, k = 0, lag = 0;
+  const burst = () => { const [x, y] = spots[k % spots.length], a = flash[k % 6], b = flash[(k + 2) % 6]; for (let i = 0; i < 78; i++) { const q = (i / 78) * 6.283, v = (i % 3 ? 3.4 : 2) * (1 + Math.random() * 0.12); sparks.push({ x, y, u: Math.cos(q) * v, v: Math.sin(q) * v, l: 1, c: i % 3 ? a : b, h: [] }); } k++; };
+  const step = () => { if (--wait < 0) { burst(); wait = 52; } for (const p of sparks) { p.h.push(p.x, p.y); if (p.h.length > 40) p.h.splice(0, 2); p.x += p.u; p.y += p.v; p.u *= 0.978; p.v = p.v * 0.978 + 0.012; p.l -= 0.0085; } sparks = sparks.filter((p) => p.l > 0); };
+  const draw = () => { g.clearRect(0, 0, 1440, 850); for (const p of sparks) { g.strokeStyle = p.c; g.globalAlpha = Math.min(1, p.l * 1.3); g.lineWidth = 1 + p.l * 1.8; g.beginPath(); g.moveTo(p.h[0], p.h[1]); for (let i = 2; i < p.h.length; i += 2) g.lineTo(p.h[i], p.h[i + 1]); g.stroke(); } g.globalAlpha = 1; };
+  for (let i = 0; i < 140; i++) step(); draw();
+  loop(c, (dt) => { lag += dt * 60; const m = Math.min(3, Math.floor(lag)); lag -= Math.floor(lag); if (m) { for (let i = 0; i < m; i++) step(); draw(); } });
+}
+{
+  const c = $(".magic"), g = canvas(c), path = $("#swirl"), len = path.getTotalLength(), P = Array.from({ length: 261 }, (_, i) => path.getPointAtLength((len * i) / 260)); let t = 3.2, dust = [];
+  const flag = (x, y, f, o) => { g.fillStyle = "#ffe7a3"; g.fillRect(x, y, 1.6, 22); g.fillStyle = f; g.beginPath(); for (let i = 0; i <= 16; i++) g.lineTo(x + 1.6 + i * 2.1, y + Math.sin(t * 4 + o - i * 0.42) * i * 0.13); for (let i = 16; i >= 0; i--) g.lineTo(x + 1.6 + i * 2.1, y + 12 - i * 0.7 + Math.sin(t * 4 + o - i * 0.42) * i * 0.13); g.fill(); };
+  const draw = (dt) => {
+    t += dt; g.clearRect(0, 0, 1440, 850); flag(1128, 226, "#ff6f91", 1); flag(639, 418, "#7ce0d0", 2);
+    const u = (t % 7.5) / 5, head = Math.min(260, Math.floor(u * 260)), tail = Math.max(0, Math.floor((u - 0.42) * 260)), fade = u > 1 ? Math.max(0, 1 - (u - 1) / 0.42) : 1;
+    for (let i = tail + 1; i <= head; i++) { const q = (i - tail) / (head - tail || 1); for (const [w, a, s] of [[9, 0.12, "#ff9fc0"], [3.2, 0.95, "#fff0b8"]]) { g.globalAlpha = q * a * fade; g.strokeStyle = s; g.lineWidth = w * (0.35 + q * 0.65); g.beginPath(); g.moveTo(P[i - 1].x, P[i - 1].y); g.lineTo(P[i].x, P[i].y); g.stroke(); } }
+    if (head < 260 && dt) for (let i = 0; i < 2; i++) dust.push({ x: P[head].x + Math.random() * 10 - 5, y: P[head].y + Math.random() * 10 - 5, l: 1, r: 1 + Math.random() * 2.6 });
+    for (const d of dust) { d.l -= dt * 0.75; d.y += dt * 16; } dust = dust.filter((d) => d.l > 0); g.fillStyle = "#ffe9a0";
+    for (const d of dust) { const r = d.r * 2.2 * d.l; g.globalAlpha = d.l; g.beginPath(); g.moveTo(d.x, d.y - r); g.quadraticCurveTo(d.x, d.y, d.x + r, d.y); g.quadraticCurveTo(d.x, d.y, d.x, d.y + r); g.quadraticCurveTo(d.x, d.y, d.x - r, d.y); g.quadraticCurveTo(d.x, d.y, d.x, d.y - r); g.fill(); } g.globalAlpha = 1;
+  };
+  draw(0); loop(c, draw);
+}
 
 /* Chat: messages take the tram across the Blue Wonder. Offline, they wait on the bank. */
 {
@@ -47,7 +71,7 @@ const loop = (el, fn) => { watch.observe(el); let last = 0; requestAnimationFram
   every(scene, 1500, () => { if (!touched) { demo[i]?.(); i = (i + 1) % demo.length; } });
 }
 
-/* Porcelain tiles: a small design system */
+/* Tiles: a small design system */
 {
   const box = $("#tiles"), tiles = $$(".tile", box), dk = $("#dk"), sr = $("#sr");
   const name = (e) => e.getAttribute("aria-label") ?? (e.matches("input") ? e.parentElement.firstChild.textContent : e.textContent);

@@ -118,7 +118,7 @@ export const houses = (w, s, o = {}) => {
     const k = 3 + Math.floor(r() * 3), b = k * (13 + r() * 3) + 8, f = (o.floors ?? 3) + Math.floor(r() * 2), fh = 17 + r() * 3, h = f * fh + 8, xs = spread(x + 3, x + b - 3, k), rf = 18 + r() * 12;
     out += wall(x + b * 0.36, h + 2, 7, rf + 9, "r2") + ledge(x + b * 0.36, h + rf + 10, 7, 2, 1) + wall(x + b * 0.62, h + 2, 6, rf + 6, "r2") + ledge(x + b * 0.62, h + rf + 7, 6, 2, 1);
     out += roof(x, h, b, rf, rf * 0.3, r() > 0.45 ? "r" : "r2") + xs.filter((_, i) => k < 4 || i % 2 === 0).map((q) => dormer(q, h + 4, 7.500, 10)).join("");
-    out += wall(x, 0, b, h, r() > 0.5 ? "w" : r() > 0.5 ? "hi" : "w2") + joints(x, 0, b, fh, 3.600) + ledge(x, fh, b, 2, 0.5);
+    out += wall(x, 0, b, h, ["w", "w2", "h3", "h4", "hi"][Math.floor(r() * 5)]) + joints(x, 0, b, fh, 3.600) + ledge(x, fh, b, 2, 0.5);
     for (let i = 0; i < f; i++) out += wins(xs, i * fh + (i ? 5 : 3), i ? 6.200 : 7.500, i ? 10.500 : 12, { a: !i, p: i === 1 ? (r() > 0.5 ? "t" : "f") : "" });
     out += ledge(x, h - 2, b, 3, 1.200); x += b;
   }
@@ -131,7 +131,7 @@ export const bridge = (spans, L = 170) => {
   let d = `M-30 ${top}V-6H0`, v = "", edge = "";
   for (const i of range(spans)) { const a = i * L + 22, b = (i + 1) * L - 22, m = (a + b) / 2, q = (b - a) / 2; d += `H${a}V8A${q} 44 0 0 0 ${b} 8V-6`; edge += `M${a} 8A${q} 44 0 0 0 ${b} 8`; v += P("vault", `M${a} -6V8A${q} 44 0 0 0 ${b} 8V-6H${b - 9}V6A${q - 9} 38 0 0 1 ${a + 9} 6V-6z`); const N = 19; for (let k = 1; k < N; k++) { const t = Math.PI - (Math.PI * k) / N, x = m + q * Math.cos(t), y = 8 + 44 * Math.sin(t); edge += `M${n(x)} ${n(y)}L${n(m + (q + 8) * Math.cos(t))} ${n(8 + 52 * Math.sin(t))}`; } edge += `M${a - 8} 8A${q + 8} 52 0 0 0 ${b + 8} 8`; }
   d += `H${w + 30}V${top}z`;
-  s += v + P("w", d) + P("bshade", d);
+  s += v + P("qw", d) + P("bshade", d);
   let j = "", c = rnd(5); for (let y = 12; y < top; y += 7.500) for (let x = -30 + (y % 2) * 9; x < w + 30; x += 18 + c() * 12) { const i = Math.floor(x / L), m = (i + 0.5) * L, q = L / 2 - 14, inside = Math.abs(x - m) < q && ((x - m) / q) ** 2 + ((y - 8) / 52) ** 2 < 1.02; if (!inside) j += `M${n(x)} ${n(y)}h${n(8 + c() * 9)}`; }
   s += P("fine", j) + P("ln", edge) + ledge(-30, top, w + 60, 4, 0);
   for (const i of range(spans + 1)) { const x = i * L; s += round(x - 21, -10, 42, 20) + round(x - 17, 8, 34, top - 8) + joints(x - 17, 10, 34, top - 14, 7.500) + ledge(x - 17, top - 8, 34, 4, 3) + ledge(x - 21, 8, 42, 3); }
@@ -176,5 +176,5 @@ export const blueWonder = () => {
 /** TV tower on the Loschwitz hills. */
 export const tvTower = () => P("w", "M-9 0C-6 60-4.500 100-4 142H4C4.500 100 6 60 9 0z") + P("cyl", "M-9 0C-6 60-4.500 100-4 142H4C4.500 100 6 60 9 0z") + P("ln", "M-9 0C-6 60-4.500 100-4 142H4C4.500 100 6 60 9 0z") + turned([[4, 136], [13, 146], [15, 153], [15, 164], [11, 170], [5, 174]], "hi") + R("g", -14.500, 153, 29, 4) + R("l", -14.500, 159.500, 29, 3.500) + P("mul", spread(-14, 14, 10).map((x) => `M${n(x)} 153v10`).join("")) + round(-3, 174, 6, 24) + P("aul2", "M0 198v52") + ledge(-6, 182, 12, 2) + ledge(-5, 190, 10, 2);
 
-export const terrace = (x, w, h = 34) => { const k = Math.round(w / 46); return wall(x, 0, w, h, "w2") + joints(x, 0, w, h, 4.500) + spread(x, x + w, k).map((c) => arch("hi", c, 0, 25, h - 7) + arch("ln", c, 0, 25, h - 7) + arch("g2", c, 0, 19, h - 11)).join("") + ledge(x, h, w, 3, 0) + rail(x, h + 3, w, 7, k * 2); };
+export const terrace = (x, w, h = 34) => { const k = Math.round(w / 46); return wall(x, 0, w, h, "qw") + joints(x, 0, w, h, 4.500) + spread(x, x + w, k).map((c) => arch("hi", c, 0, 25, h - 7) + arch("ln", c, 0, 25, h - 7) + arch("g2", c, 0, 19, h - 11)).join("") + ledge(x, h, w, 3, 0) + rail(x, h + 3, w, 7, k * 2); };
 export { tree, lamp, person, G, P, R, n, range, spread, rnd };

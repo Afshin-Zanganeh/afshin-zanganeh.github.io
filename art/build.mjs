@@ -1,6 +1,6 @@
 // node art/build.mjs  writes index.html: plain HTML with every drawing inlined.
 import { readFileSync, writeFileSync } from "node:fs";
-import * as s from "./scenes.mjs"; import { defs } from "./sheet.mjs";
+import * as s from "./scenes.mjs"; import { defs } from "./sheet.mjs"; import { css } from "./styles.mjs";
 const ic = ([n, f]) => `<li><img src="icons/${f}.svg" alt="" width="22" height="22" loading="lazy">${n}</li>`;
 const skills = [
   ["Frontend", "My deepest area: product interfaces, design systems and accessibility.", [["TypeScript", "typescript"], ["React", "react"], ["Next.js", "nextdotjs"], ["Redux", "redux"], ["Tailwind CSS", "tailwindcss"], ["D3.js", "d3"], ["Storybook", "storybook"]], "React Query, PWA, Core Web Vitals, screen reader testing"],
@@ -11,5 +11,7 @@ const skills = [
 const flower = `<svg viewBox="0 0 80 80" aria-hidden="true"><g class="fl">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path transform="rotate(${a} 40 40)" d="M40 36C32 28 34 16 40 9C46 16 48 28 40 36z"/>`).join("")}</g><g class="fl2">${[22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((a) => `<path transform="rotate(${a} 40 40)" d="M40 24q-4-6 0-14q4 8 0 14z"/>`).join("")}<path d="M0 0h13Q12 12 0 13zM80 0v13Q68 12 67 0zM80 80H67Q68 68 80 67zM0 80V67Q12 68 13 80z"/></g><circle class="fl3" cx="40" cy="40" r="6"/></svg>`;
 const sprig = `<svg viewBox="0 0 80 80" aria-hidden="true"><path class="sp" d="M12 72C30 60 34 40 42 28S62 12 70 10"/><g class="fl2"><path d="M30 55q-14-2-16-14q15 0 16 14zM37 40Q23 34 24 21q14 5 13 19zM34 49q14 4 22-6q-14-8-22 6zM43 27q15 5 23-5q-14-9-23 5zM47 22q-6-12 4-18q8 11-4 18z"/></g><circle class="fl3" cx="70" cy="10" r="5"/><path class="fl2" d="M0 0h13Q12 12 0 13zM80 80H67Q68 68 80 67z"/></svg>`;
 const parts = { ...Object.fromEntries(["wonder", "wonderTop", "map", "house", "bastei", "opera", "net", "graph", "zwinger", "bridgeSvg", "tramSvg", "steamerSvg"].map((k) => [k, s[k]()])), city: s.city("a"), city2: s.city("b"), flower, sprig, defs, symbols: s.symbols(), skills: skills.map(([t, d, a, b]) => `<div class="skill"><div><h3>${t}</h3><p>${d}</p></div><div><ul class="icons">${a.map(ic).join("")}</ul><p class="also">${b}</p></div></div>`).join("") };
-writeFileSync("index.html", readFileSync("art/page.html", "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in parts)) throw Error(k); return parts[k]; }));
-writeFileSync("style.css", readFileSync("art/theme.css", "utf8") + readFileSync("art/page.css", "utf8"));
+parts.style = "fairytale"; parts.themecolor = "#151a57"; parts.world = s.world(); parts.defs += s.worldDefs();
+const html = readFileSync("art/page.html", "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in parts)) throw Error(k); return parts[k]; });
+writeFileSync("index.html", html);
+writeFileSync("style.css", css("fairytale") + ["theme", "page", "fairytale"].map((f) => readFileSync(`art/${f}.css`, "utf8")).join(""));
