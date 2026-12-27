@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afshin Zanganeh, frontend and full-stack engineer in Dresden</title>
+<meta name="description" content="Portfolio of Afshin Zanganeh, a frontend and full-stack engineer in Dresden working with React, TypeScript and Python. Ride a tram through the city and the career.">
+<meta name="theme-color" content="#26375f">
+<link rel="canonical" href="https://afshin-zanganeh.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://afshin-zanganeh.github.io/">
+<meta property="og:title" content="Afshin Zanganeh, frontend and full-stack engineer">
+<meta property="og:description" content="Ride a Dresden tram through my work: products, research tools and open source.">
+<meta property="og:image" content="https://afshin-zanganeh.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A yellow tram crosses the Augustus Bridge in front of Dresden's old town at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip the ride and go to projects</a>
+<canvas id="city" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#top">Afshin Zanganeh</a>
+  <nav aria-label="Main">
+    <a href="#ride">Experience</a>
+    <a href="#work">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Afshin Zanganeh</h1>
+    <p class="lead">Frontend and full-stack engineer in Dresden. I build products people rely on, and I take responsibility for them.</p>
+    <p class="facts">About five years of experience, mainly with React and TypeScript, and more recently Python. Now leading an IT team and going deep into AI engineering.</p>
+    <p class="actions">
+      <a class="btn primary" href="#ride">Ride through my career</a>
+      <a class="btn" href="https://www.linkedin.com/in/afshin-zanganeh">LinkedIn</a>
+      <a class="btn" href="https://github.com/Afshin-Zanganeh">GitHub</a>
+    </p>
+  </section>
+
+  <section id="ride" aria-labelledby="ride-title">
+    <h2 id="ride-title" class="vh">Experience</h2>
+    <div class="stage">
+      <ol class="cards">
+        <li><article data-stop="Ostadkar" data-short="OSTADKAR">
+          <p class="when">Aug 2021 – Mar 2022</p>
+          <h3>Ostadkar</h3><p class="role">Frontend Developer</p>
+          <p>My first engineering job: web apps for booking home services, for customers and for the back office.</p>
+          <ul><li>Built and maintained the design system both apps shared</li><li>Cut bundle size and raised test coverage with Jest</li></ul>
+          <p class="tech">React, TypeScript, Redux, Storybook, Jest</p>
+          <p class="view">Outside: the Academy of Fine Arts and its glass dome</p>
+        </article></li>
+        <li><article data-stop="Balad" data-short="BALAD">
+          <p class="when">Mar – Nov 2022</p>
+          <h3>Balad</h3><p class="role">Frontend Developer</p>
+          <p>A maps and navigation product with <strong>more than 10 million monthly users</strong>.</p>
+          <ul><li>Improved Core Web Vitals clearly with server-side rendering and monitoring</li><li>Designed and packaged a new design system</li><li>Set up CI/CD for several projects</li></ul>
+          <p class="tech">Next.js, React, TypeScript, Material UI</p>
+          <p class="view">Outside: the Frauenkirche</p>
+        </article></li>
+        <li><article data-stop="Divar" data-short="DIVAR">
+          <p class="when">Nov 2022 – Aug 2025</p>
+          <h3>Divar</h3><p class="role">Frontend Engineer</p>
+          <p>A classifieds platform with <strong>more than 50 million users</strong>. I was the only owner of its chat system, from roadmap to on-call.</p>
+          <ul><li>Started the accessibility work and tested it with blind users; surveys showed they were very satisfied</li><li>Built a notification system from scratch when the old provider was lost</li><li>Owned the design system, wrote design documents and helped hire engineers</li></ul>
+          <p class="tech">React, TypeScript, PWA, WebSockets, Docker, Kubernetes, Sentry</p>
+          <p class="view">Outside: Brühl’s Terrace and the Ständehaus</p>
+        </article></li>
+        <li><article data-stop="Interactive Media Lab" data-short="MEDIA LAB">
+          <p class="when">Aug 2025 – Jul 2026</p>
+          <h3>Interactive Media Lab</h3><p class="role">Frontend Developer, TU Dresden</p>
+          <p>Tools that let researchers see and explore very large graphs.</p>
+          <ul><li>Added search, navigation, a minimap, export and timing views to the Nemo Explain Visualizer</li><li>Co-wrote <a href="https://ceur-ws.org/Vol-4230/dl-paper21.pdf">a workshop paper</a> on visual decision support</li></ul>
+          <p class="tech">TypeScript, JavaScript, graph visualization</p>
+          <p class="view">Outside: the cathedral and the palace tower</p>
+        </article></li>
+        <li><article data-stop="NFDI4Earth" data-short="NFDI4EARTH">
+          <p class="when">Aug 2025 – Jul 2026</p>
+          <h3>NFDI4Earth</h3><p class="role">Full-Stack Software Developer</p>
+          <p>A search platform and knowledge graph for Earth science, with about <strong>910,000 datasets</strong>.</p>
+          <ul><li>Worked on the FastAPI backend and the whole React frontend</li><li>Built and tested pipelines that collect and enrich publications</li><li>Added end-to-end tests to CI</li></ul>
+          <p class="tech">Python, FastAPI, Redis, React, SPARQL, Playwright</p>
+          <p class="view">Outside: the Semperoper</p>
+        </article></li>
+        <li><article data-stop="Communication Networks" data-short="NETWORKS">
+          <p class="when">Aug 2026 – now</p>
+          <h3>Communication Networks</h3><p class="role">Software Engineer, TU Dresden</p>
+          <p>Simulating 5G and time-sensitive networks, then testing the same scenarios on real switches.</p>
+          <ul><li>Wrote the vector recovery of IEEE 802.1CB for INET, <a href="https://github.com/inet-framework/inet/releases/tag/v4.8.0">released in version 4.8.0</a></li><li>Analyse and plot the results with Python</li></ul>
+          <p class="tech">C++, OMNeT++, INET, Python, Raspberry Pi</p>
+          <p class="view">Outside: the Zwinger and its Crown Gate</p>
+        </article></li>
+        <li><article data-stop="YETI Fellowship" data-short="YETI">
+          <p class="when">Oct 2026 – now</p>
+          <h3>YETI Fellowship</h3><p class="role">IT Team Lead</p>
+          <p>I lead a team of about five that runs the website, the applications portal and the infrastructure.</p>
+          <ul><li>Introduced OKRs and turned them into tasks with clear owners</li><li>Launched the blog and the applications portal</li><li>Ran security reviews and fixed critical bugs</li></ul>
+          <p class="tech">Team leadership, OKRs, web security, Google Workspace</p>
+          <p class="view">Outside: the Yenidze, once a tobacco factory</p>
+        </article></li>
+      </ol>
+      <nav class="line" aria-label="Stops on the ride"><ol></ol></nav>
+    </div>
+  </section>
+
+  <div class="solid">
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Projects</h2>
+
+      <article class="feature">
+        <div class="copy">
+          <h3>A stream that survives a broken cable</h3>
+          <p>Networks that must not fail can send every packet over two paths and drop the duplicate on arrival. INET, an open-source network simulator, had no vector recovery algorithm for this. I wrote it, and after review it was released in INET 4.8.0.</p>
+          <p>Cut a path and watch the deliveries. This is a simplified version of the idea.</p>
+          <p class="links"><a href="https://github.com/inet-framework/inet/pull/1426">Read the pull request</a> <a href="https://afshin-zanganeh.github.io/Afshin-Zanganeh/simulator/">Open the full simulator</a></p>
+        </div>
+        <div class="demo" id="demo">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Packets travel from a sender to a receiver over two separate paths.">
+            <path id="path-a" d="M92 150 C150 150 150 62 220 62 H420 C490 62 490 150 548 150"/>
+            <path id="path-b" d="M92 150 C150 150 150 238 220 238 H420 C490 238 490 150 548 150"/>
+            <g class="node"><rect x="28" y="118" width="84" height="64" rx="6"/><text x="70" y="156">Sender</text></g>
+            <g class="node"><rect x="528" y="118" width="84" height="64" rx="6"/><text x="570" y="156">Receiver</text></g>
+            <text class="label" x="320" y="40">Path A</text><text class="label" x="320" y="274">Path B</text>
+            <g id="cut-a" class="cut"><circle cx="320" cy="62" r="17"/><path d="m313 55 14 14m0-14-14 14"/></g>
+            <g id="cut-b" class="cut"><circle cx="320" cy="238" r="17"/><path d="m313 231 14 14m0-14-14 14"/></g>
+            <g id="packets"></g>
+          </svg>
+          <div class="panel">
+            <button type="button" data-cut="a" aria-pressed="false">Cut path A</button>
+            <button type="button" data-cut="b" aria-pressed="false">Cut path B</button>
+            <button type="button" id="demo-play">Pause</button>
+          </div>
+          <dl><div><dt>Delivered</dt><dd id="n-ok">0</dd></div><div><dt>Duplicates dropped</dt><dd id="n-dup">0</dd></div><div><dt>Lost</dt><dd id="n-lost">0</dd></div></dl>
+        </div>
+      </article>
+
+      <div class="table" role="list">
+        <article role="listitem"><h3>Nemo Explain Visualizer</h3><p>Ask a rule engine why it reached an answer and explore the reasoning as a tree. A team project at the Interactive Media Lab: I built search, navigation, minimap, export and timing views.</p><p class="tech">TypeScript</p><p class="links"><a href="https://tools.iccl.inf.tu-dresden.de/nemo/next/">Open the tool</a> <a href="https://github.com/imldresden/nev">Code</a></p></article>
+        <article role="listitem"><h3>Teamschaft</h3><p>A web app for running sports clubs. I built the entire frontend: design system, member and admin areas, photographer portal and deployment.</p><p class="tech">Next.js, TypeScript, Tailwind CSS, Google Cloud Run</p></article>
+        <article role="listitem"><h3>Gamein</h3><p>A live multiplayer game about supply chains, played by more than 3,000 people in real time. I built the whole frontend, from login to leaderboard.</p><p class="tech">React, SVG, WebSockets, Nginx</p></article>
+        <article role="listitem"><h3>Downstream Studio</h3><p>Measures what protein embeddings really know. Researchers manage datasets, run experiments and compare results in one app. Built in collaboration.</p><p class="tech">PyTorch, React, Python, Slurm</p><p class="links"><a href="https://github.com/Afshin-Zanganeh/downstream-studio">Code</a></p></article>
+        <article role="listitem"><h3>Graph networks for drug discovery</h3><p>Trained and compared graph neural networks, and designed the database behind them, with more than 200 million protein interactions.</p><p class="tech">PyTorch Geometric, SQL, Slurm</p></article>
+        <article role="listitem"><h3>SceneSage</h3><p>Give it a film’s subtitles and it finds every scene, with its plot, characters and mood.</p><p class="tech">Python, OpenAI and Gemini APIs, Streamlit, Docker</p><p class="links"><a href="https://github.com/Afshin-Zanganeh/SceneSage">Code</a></p></article>
+        <article role="listitem"><h3>A real car, driven from a browser</h3><p>Open a web page on a laptop or phone, grab the wheel, and a physical car starts moving.</p><p class="tech">JavaScript, MQTT</p><p class="links"><a href="https://github.com/Afshin-Zanganeh/remotely-controlled-car">Code</a></p></article>
+        <article role="listitem"><h3>Sorting, side by side</h3><p>Three sorting algorithms race on the same numbers, step by step.</p><p class="tech">D3.js</p><p class="links"><a href="https://afshin-zanganeh.github.io/d3-sort-visualizer/">Open the demo</a> <a href="https://github.com/Afshin-Zanganeh/d3-sort-visualizer">Code</a></p></article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl class="skills">
+        <div><dt>Frontend</dt><dd>TypeScript, React, Next.js, Redux, React Query, Tailwind CSS, D3.js, design systems, accessibility, Core Web Vitals</dd></div>
+        <div><dt>Backend and data</dt><dd>Python, FastAPI, Node.js, REST APIs, WebSockets, PostgreSQL, MongoDB, Redis, knowledge graphs</dd></div>
+        <div><dt>AI engineering</dt><dd>RAG, AI agents, context engineering, LangChain, LlamaIndex, vector databases, OpenAI and Gemini APIs, PyTorch</dd></div>
+        <div><dt>Cloud and delivery</dt><dd>Docker, Kubernetes, AWS, Google Cloud Run, Nginx, Linux, GitLab CI, GitHub Actions</dd></div>
+        <div><dt>Quality</dt><dd>Playwright, Cypress, Jest, React Testing Library, Storybook, Sentry, code review</dd></div>
+      </dl>
+    </section>
+
+    <section id="education" aria-labelledby="edu-title">
+      <h2 id="edu-title">Education</h2>
+      <div class="edu">
+        <article><p class="when">2024 – now</p><h3>MSc Computational Modeling and Simulation</h3><p>TU Dresden, visual computing track, SECAI scholarship. Best possible grade (1.0) in Visual Computing Basics.</p></article>
+        <article><p class="when">2019 – 2023</p><h3>BSc Computer Engineering</h3><p>Ranked first of about 100 students after year three. Teaching assistant in 11 course runs, from data structures to computer vision.</p></article>
+        <article><p class="when">2026</p><h3>Recent courses</h3><p>Context Engineering, Agent Harness Engineering, and Teamwork for AI-Assisted Software Development, all from DeepLearning.AI.</p></article>
+        <article><p class="when">Languages</p><h3>English, German, Persian</h3><p>English at professional level (IELTS 7.5), German at B1, Persian as native language.</p></article>
+      </div>
+    </section>
+  </div>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">Tell me what you’re building</h2>
+      <p>LinkedIn is the fastest way to reach me.</p>
+      <p class="actions"><a class="btn primary" href="https://www.linkedin.com/in/afshin-zanganeh">Message me on LinkedIn</a> <a class="btn" href="https://github.com/Afshin-Zanganeh">GitHub</a></p>
+    </div>
+    <footer><p>The city is drawn entirely in code. <a href="https://github.com/Afshin-Zanganeh/afshin-zanganeh.github.io">See how</a></p></footer>
+  </section>
+</main>
+<button id="motion" type="button" aria-pressed="false">Pause animation</button>
+</body>
+</html>
