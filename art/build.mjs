@@ -1,17 +1,33 @@
-// node art/build.mjs  writes index.html: plain HTML with every drawing inlined.
+// Writes index.html: the text of every stop as plain HTML, and the drawings as inline SVG.
 import { readFileSync, writeFileSync } from "node:fs";
-import * as s from "./scenes.mjs"; import { defs } from "./sheet.mjs"; import { css } from "./styles.mjs";
-const ic = ([n, f]) => `<li><img src="icons/${f}.svg" alt="" width="22" height="22" loading="lazy">${n}</li>`;
-const skills = [
-  ["Frontend", "My deepest area: product interfaces, design systems and accessibility.", [["TypeScript", "typescript"], ["React", "react"], ["Next.js", "nextdotjs"], ["Redux", "redux"], ["Tailwind CSS", "tailwindcss"], ["D3.js", "d3"], ["Storybook", "storybook"]], "React Query, PWA, Core Web Vitals, screen reader testing"],
-  ["Backend and data", "The APIs and data models behind the interface.", [["Python", "python"], ["FastAPI", "fastapi"], ["Node.js", "nodedotjs"], ["PostgreSQL", "postgresql"], ["MongoDB", "mongodb"], ["Redis", "redis"]], "REST, WebSockets, SPARQL, knowledge graphs"],
-  ["Delivery and quality", "Getting changes to users safely, and knowing when something breaks.", [["Docker", "docker"], ["Kubernetes", "kubernetes"], ["AWS", "amazonwebservices"], ["GitLab CI", "gitlab"], ["GitHub Actions", "githubactions"], ["Playwright", "playwright"], ["Cypress", "cypress"], ["Jest", "jest"], ["Sentry", "sentry"]], "Google Cloud Run, on-call, code review"],
-  ["AI engineering", "What I am going deeper into now, in projects and courses.", [["LangChain", "langchain"], ["OpenAI API", "openai"], ["Gemini API", "googlegemini"], ["PyTorch", "pytorch"], ["Hugging Face", "huggingface"]], "RAG, AI agents, context engineering, vector databases"],
-];
-const flower = `<svg viewBox="0 0 80 80" aria-hidden="true"><g class="fl">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path transform="rotate(${a} 40 40)" d="M40 36C32 28 34 16 40 9C46 16 48 28 40 36z"/>`).join("")}</g><g class="fl2">${[22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((a) => `<path transform="rotate(${a} 40 40)" d="M40 24q-4-6 0-14q4 8 0 14z"/>`).join("")}<path d="M0 0h13Q12 12 0 13zM80 0v13Q68 12 67 0zM80 80H67Q68 68 80 67zM0 80V67Q12 68 13 80z"/></g><circle class="fl3" cx="40" cy="40" r="6"/></svg>`;
-const sprig = `<svg viewBox="0 0 80 80" aria-hidden="true"><path class="sp" d="M12 72C30 60 34 40 42 28S62 12 70 10"/><g class="fl2"><path d="M30 55q-14-2-16-14q15 0 16 14zM37 40Q23 34 24 21q14 5 13 19zM34 49q14 4 22-6q-14-8-22 6zM43 27q15 5 23-5q-14-9-23 5zM47 22q-6-12 4-18q8 11-4 18z"/></g><circle class="fl3" cx="70" cy="10" r="5"/><path class="fl2" d="M0 0h13Q12 12 0 13zM80 80H67Q68 68 80 67z"/></svg>`;
-const parts = { ...Object.fromEntries(["wonder", "wonderTop", "map", "house", "bastei", "opera", "net", "graph", "zwinger", "bridgeSvg", "tramSvg", "steamerSvg"].map((k) => [k, s[k]()])), city: s.city("a"), city2: s.city("b"), flower, sprig, defs, symbols: s.symbols(), skills: skills.map(([t, d, a, b]) => `<div class="skill"><div><h3>${t}</h3><p>${d}</p></div><div><ul class="icons">${a.map(ic).join("")}</ul><p class="also">${b}</p></div></div>`).join("") };
-parts.style = "evening"; parts.themecolor = "#17344d"; parts.world = s.world(); parts.defs += s.worldDefs();
-const html = readFileSync("art/page.html", "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in parts)) throw Error(k); return parts[k]; });
-writeFileSync("index.html", html);
-writeFileSync("style.css", css("evening") + ["theme", "page", "evening"].map((f) => readFileSync(`art/${f}.css`, "utf8")).join(""));
+import * as A from "./city.mjs";
+import { props, pics } from "./props.mjs";
+import { stops, board } from "./stops.mjs";
+const root = new URL("..", import.meta.url), n = stops.length;
+const lands = { ...A, row: () => A.row([[80, 190, 1], [74, 140, 3], [86, 172, 5], [78, 212, 2], [72, 152, 6], [80, 184, 4]]), row2: () => A.row([[84, 160, 6], [76, 206, 4], [80, 138, 0], [74, 182, 1], [86, 154, 2], [76, 196, 3]]),
+  trees: () => [[-220, 1.1], [-150, 1.5], [-70, 1.2], [20, 1.6], [110, 1.15], [190, 1.4]].map(([x, s]) => A.tree(x, s, "#12385a")).join("") };
+// An SVG whose origin sits on the rails. Size follows --u, the length of one drawing unit.
+const svg = (cls, w, up, down, body, o = "", left = w / 2) => `<svg class="${cls}" viewBox="${-left} ${-up} ${w} ${up + down}" style="--w:${w};--up:${up};--dn:${down}${o}" aria-hidden="true">${body}</svg>`;
+const links = (l, cls = "links") => (l ? `<p class="${cls}">${l.map(([t, u]) => `<a href="${u}">${t}</a>`).join("")}</p>` : "");
+const icon = (i) => readFileSync(new URL(`icons/${i}.svg`, root), "utf8").match(/ d="([^"]+)"/)[1];
+const card = (s) => `<div class="card" style="--line:var(--${s.line})">${s.when ? `<p class="when"><b>${s.role}</b><span>${s.when}</span></p>` : ""}<h2>${s.name ?? s.label}</h2><p>${s.text}</p>` +
+  (s.stats ? `<dl>${s.stats.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join("")}</dl>` : "") + links(s.links) + (s.skills ? `<ul class="chips" aria-label="Skills used">${s.skills.map((k) => `<li>${k}</li>`).join("")}</ul>` : "") + "</div>";
+const body = (s) => s.hero
+  ? `<div class="hello"><h1>Afshin Zanganeh</h1><p class="job">Frontend and full-stack engineer</p><p class="lead">I’ve spent five years building products for millions of people. Take the tram and see what I made at each stop.</p><p class="links"><a class="go" href="#ostadkar">Start the ride</a><a href="https://www.linkedin.com/in/afshin-zanganeh">LinkedIn</a><a href="https://github.com/Afshin-Zanganeh">GitHub</a></p></div>`
+  : s.stalls ? `<h2 class="over">${s.name}</h2><div class="stalls">${s.stalls.map((t) => `<article style="--line:var(--${t.color})"><div class="pic">${pics[t.pic]}</div><div class="tx"><h3>${t.name}</h3><p>${t.text}</p><p class="tech">${t.tech}</p>${links(t.links)}</div></article>`).join("")}</div>`
+  : s.board ? `<div class="board"><h2>Skills</h2>${board.map(([c, t, l]) => `<div class="r" style="--line:var(--${c})"><h3>${t}</h3><ul>${l.map(([i, k, f]) => `<li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${f}" d="${icon(i)}"/></svg></i>${k}</li>`).join("")}</ul></div>`).join("")}</div>`
+  : card(s);
+const rnd = ((k) => () => (k = (k * 16807) % 2147483647) / 2147483647)(29);
+const stars = Array.from({ length: 90 }, (_, i) => `<circle cx="${(rnd() * 1600).toFixed()}" cy="${(rnd() ** 1.4 * 520).toFixed()}" r="${(0.7 + rnd() * 1.2).toFixed(1)}" opacity="${(0.35 + rnd() * 0.6).toFixed(2)}"${i % 6 ? "" : ` class="tw" style="animation-delay:-${(rnd() * 4).toFixed(1)}s"`}/>`).join("");
+const uri = (w, h, y, b) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${y} ${w} ${h}">${b}</svg>`)}")`;
+const out = {
+  STARS: `<svg class="stars" viewBox="0 0 1600 850" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff3d6">${stars}</g></svg>`,
+  LANDS: stops.map((s, i) => svg("land", s.land === "wonder" ? 760 : 620, 470, 4, (s.land === "row" || s.land === "row2" || s.land === "altmarkt" || s.land === "neustadt" ? "" : A.tree(-285, 0.8) + A.tree(282, 0.9)) + lands[s.land](), `;--i:${i}`)).join("\n"),
+  TREES: stops.map((_, i) => svg("land grove", 260, 160, 4, A.tree(-80, 1) + A.tree(-20, 1.35) + A.tree(50, 1.05) + A.tree(100, 0.8), `;--i:${i + 0.5}`)).join(""),
+  STOPS: stops.map((s, i) => `<section class="stop${s.stalls ? " market" : ""}${s.big ? " big" : ""}" id="${s.id}" data-i="${i}" style="--i:${i}"${s.hero ? "" : ` aria-label="${s.name ?? s.label}"`}>${s.prop ? svg("prop", 360, 270, 6, props[s.prop]) : ""}${body(s)}</section>`).join("\n"),
+  TRAM: svg("cars", 600, 130, 4, A.tram(), "", 0),
+  MAP: stops.map((s, i) => `<li${s.big ? ' class="big"' : ""}><a href="#${s.id}" data-i="${i}"><span>${s.label}</span></a></li>`).join(""),
+  N: n,
+};
+writeFileSync(new URL("index.html", root), readFileSync(new URL("page.html", import.meta.url), "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => out[k]));
+writeFileSync(new URL("tiles.css", root), `/* Generated by art/build.mjs: the repeating bridge, lamps and skyline. */\n:root{--span:${uri(260, 98, 0, A.span())};--lamp:${uri(780, 134, -134, A.at(520, 0, 1, A.lamp()))};--far:${uri(1500, 150, -150, A.far())}}\n`);
